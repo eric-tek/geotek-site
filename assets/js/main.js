@@ -5,8 +5,17 @@ const path = location.pathname;
 
 document.querySelectorAll('nav.main a').forEach(a => {
   const href = new URL(a.getAttribute('href'), location.origin).pathname;
-  if (href === path) a.classList.add('active');
+  const inSection = href !== '/' && path.startsWith(href + '/');
+  if (href === path || inSection) a.classList.add('active');
 });
+
+/* 全站常驻询盘入口：右下角 WhatsApp（中文页显示中文标签） */
+const wa = document.createElement('a');
+wa.className = 'wa-float';
+wa.href = 'https://wa.me/8613365487888';
+wa.rel = 'nofollow noopener';
+wa.textContent = document.documentElement.lang === 'zh' ? 'WhatsApp 咨询' : 'WhatsApp';
+document.body.appendChild(wa);
 
 const form = document.querySelector('form.inquiry');
 if (form) {
