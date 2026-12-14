@@ -48,7 +48,7 @@ if (form) {
 
     if (!key) {
       const body = fields.map(f => f + ': ' + g(f)).join('\n');
-      location.href = 'mailto:' + (form.dataset.email || 'info@sdgeotek.com') +
+      location.href = 'mailto:' + (form.dataset.email || 'sdgeotek@163.com') +
         '?subject=' + encodeURIComponent('Inquiry - ' + (g('product') || 'Geomaterials')) +
         '&body=' + encodeURIComponent(body);
       return;
