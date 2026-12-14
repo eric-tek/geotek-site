@@ -146,6 +146,8 @@ form.inquiry input,form.inquiry textarea,form.inquiry select{
 }
 form.inquiry input:focus,form.inquiry textarea:focus{outline:2px solid var(--brand);border-color:var(--brand)}
 
+.form-status{font-size:.9rem;font-weight:600;color:var(--brand);margin-top:10px}
+
 /* ---------- 页脚 ---------- */
 footer.site{background:var(--brand-dark);color:#D7E3DD;padding:44px 0 28px;margin-top:40px}
 footer.site .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px}

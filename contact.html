@@ -33,7 +33,7 @@
     <p class="eyebrow">Inquiry</p>
     <h1>Send your project, get a quotation sheet</h1>
 
-    <form class="inquiry" data-email="info@sdgeotek.com" style="margin-top:26px">
+    <form class="inquiry" data-email="info@sdgeotek.com" data-accesskey="" style="margin-top:26px">
       <div>
         <label>Product</label>
         <select name="product">
@@ -74,7 +74,7 @@
         <textarea name="message" rows="5" placeholder="Project type, standard required, delivery port"></textarea>
       </div>
       <button class="btn btn-primary" type="submit">Send inquiry</button>
-      <p style="font-size:.85rem;color:var(--muted)">This form opens your email client. To receive inquiries inside a mailbox automatically, connect the form to a backend (see README).</p>
+      <p style="font-size:.85rem;color:var(--muted)">Fill <code>data-accesskey</code> with your Web3Forms key and this form lands in your mailbox. Left empty it still opens the email client.</p>
     </form>
 
     <div class="grid cols-2" style="margin-top:34px">

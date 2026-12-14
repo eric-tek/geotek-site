@@ -1,5 +1,5 @@
-/* 语言已经按 URL 分开：/ = 英文，/zh/ = 中文。脚本不再切换语言，只做两件事。
-   1) 当前页导航高亮  2) 询盘表单（无后端时走 mailto，接 Formspree/Web3Forms 后删掉这段） */
+/* 语言按 URL 分开：/ = 英文，/zh/ = 中文。脚本做三件事。
+   1) 导航高亮  2) 询盘表单（有 accesskey 走 Web3Forms，没有则回退 mailto）  3) 统计（有 token 才加载） */
 
 const path = location.pathname;
 
@@ -17,25 +17,60 @@ wa.rel = 'nofollow noopener';
 wa.textContent = document.documentElement.lang === 'zh' ? 'WhatsApp 咨询' : 'WhatsApp';
 document.body.appendChild(wa);
 
+/* 统计：在 Cloudflare 控制台 → Analytics & Logs → Web Analytics 拿 token，填这里；留空则不发任何请求 */
+const CF_TOKEN = '';
+if (CF_TOKEN) {
+  const beacon = document.createElement('script');
+  beacon.defer = true;
+  beacon.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+  beacon.dataset.cfBeacon = JSON.stringify({ token: CF_TOKEN });
+  document.body.appendChild(beacon);
+}
+
 const form = document.querySelector('form.inquiry');
 if (form) {
-  form.addEventListener('submit', e => {
-    const to = form.dataset.email || 'info@sdgeotek.com';
-    const g = n => (form.elements[n] ? form.elements[n].value.trim() : '');
-    const body = [
-      'Product: ' + g('product'),
-      'Spec: ' + g('spec'),
-      'Quantity: ' + g('qty'),
-      '',
-      'Company: ' + g('company'),
-      'Name: ' + g('name'),
-      'Email: ' + g('email'),
-      'Country: ' + g('country'),
-      'Message: ' + g('message')
-    ].join('\n');
+  const status = document.createElement('p');
+  status.className = 'form-status';
+  form.appendChild(status);
+
+  const zh = document.documentElement.lang === 'zh';
+  const fields = ['product', 'spec', 'qty', 'company', 'name', 'email', 'country', 'message'];
+  const g = n => (form.elements[n] ? form.elements[n].value.trim() : '');
+  const key = form.dataset.accesskey;
+
+  form.addEventListener('submit', async e => {
     e.preventDefault();
-    location.href = 'mailto:' + to + '?subject=' +
-      encodeURIComponent('Inquiry - ' + (g('product') || 'Geomaterials')) +
-      '&body=' + encodeURIComponent(body);
+
+    if (!g('email')) {
+      status.textContent = zh ? '请填写邮箱，否则无法回复报价。' : 'Please add an email address so we can reply.';
+      return;
+    }
+
+    if (!key) {
+      const body = fields.map(f => f + ': ' + g(f)).join('\n');
+      location.href = 'mailto:' + (form.dataset.email || 'info@sdgeotek.com') +
+        '?subject=' + encodeURIComponent('Inquiry - ' + (g('product') || 'Geomaterials')) +
+        '&body=' + encodeURIComponent(body);
+      return;
+    }
+
+    status.textContent = zh ? '发送中…' : 'Sending…';
+    const payload = { access_key: key, subject: 'Website inquiry - ' + (g('product') || 'Geomaterials') };
+    fields.forEach(f => { payload[f] = g(f); });
+    payload.page = location.pathname;
+
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      status.textContent = data.success
+        ? (zh ? '已发送。通常在 24 小时内回复，报价表会含厚度、克重和装柜方案。' : 'Sent. You usually get a reply within 24 hours with thickness, grammage and a loading plan.')
+        : (zh ? '发送失败，请改用 WhatsApp 或邮箱。' : 'Send failed. Please use WhatsApp or email instead.');
+    } catch (err) {
+      status.textContent = zh ? '发送失败，请改用 WhatsApp 或邮箱。' : 'Send failed. Please use WhatsApp or email instead.';
+    }
   });
 }

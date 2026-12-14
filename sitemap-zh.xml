@@ -1,7 +1,13 @@
-﻿<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://www.sdgeotek.com/zh/</loc></url>
 <url><loc>https://www.sdgeotek.com/zh/products</loc></url>
+<url><loc>https://www.sdgeotek.com/zh/products/drainage</loc></url>
+<url><loc>https://www.sdgeotek.com/zh/products/gcl</loc></url>
+<url><loc>https://www.sdgeotek.com/zh/products/geogrid</loc></url>
+<url><loc>https://www.sdgeotek.com/zh/products/geotextile</loc></url>
+<url><loc>https://www.sdgeotek.com/zh/products/composite</loc></url>
+<url><loc>https://www.sdgeotek.com/zh/products/geomembrane</loc></url>
 <url><loc>https://www.sdgeotek.com/zh/projects</loc></url>
 <url><loc>https://www.sdgeotek.com/zh/news</loc></url>
 <url><loc>https://www.sdgeotek.com/zh/about</loc></url>
