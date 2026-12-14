@@ -1,0 +1,4 @@
+﻿User-agent: *
+Allow: /
+Sitemap: https://www.sdgeotek.com/sitemap-en.xml
+Sitemap: https://www.sdgeotek.com/sitemap-zh.xml
