@@ -49,7 +49,7 @@ header.site{
   position:sticky;top:0;z-index:50;background:#fff;
   border-bottom:1px solid var(--line);
 }
-.site .wrap{display:flex;align-items:center;gap:20px;height:74px}
+header.site .wrap{display:flex;align-items:center;gap:20px;height:74px}
 .logo{display:flex;align-items:center;gap:12px;font-family:var(--font-display);font-weight:800;font-size:1.15rem}
 .logo .mark{
   width:38px;height:38px;border-radius:10px;background:var(--brand);
@@ -172,7 +172,7 @@ footer.site .fine{border-top:1px solid rgba(255,255,255,.15);margin-top:26px;pad
   .hero .wrap,.grid.cols-3,.grid.cols-4,.grid.cols-2,.stats,footer.site .cols{grid-template-columns:1fr}
   .case{grid-template-columns:1fr}
   nav.main{margin-left:0;flex-wrap:wrap;font-size:.9rem}
-  .site .wrap{height:auto;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
+  header.site .wrap{height:auto;padding-top:14px;padding-bottom:14px;flex-wrap:wrap}
   section.block{padding:44px 0}
 }
 
