@@ -1,3 +1,21 @@
+/* Photo slots: if the file exists it shows; otherwise a designed placeholder with a dashed label. */
+document.querySelectorAll('[data-img]').forEach(el => {
+  const probe = new Image();
+  probe.onload = () => {
+    const img = document.createElement('img');
+    img.src = el.dataset.img;
+    img.alt = el.dataset.alt || 'GEOTEK product photo';
+    el.appendChild(img);
+  };
+  probe.onerror = () => {
+    const s = document.createElement('span');
+    s.className = 'slot-label';
+    s.textContent = el.dataset.label || 'Photo to be added';
+    el.appendChild(s);
+  };
+  probe.src = el.dataset.img;
+});
+
 /* 语言按 URL 分开：/ = 英文，/zh/ = 中文。脚本做三件事。
    1) 导航高亮  2) 询盘表单（有 accesskey 走 Web3Forms，没有则回退 mailto）  3) 统计（有 token 才加载） */
 
