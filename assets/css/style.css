@@ -1,12 +1,12 @@
-/* 山东泰克新材料 — 官网设计系统
-   风格：外贸国际化 / 大字排版 / 墨绿色品牌色
+﻿/* 灞变笢娉板厠鏂版潗鏂?鈥?瀹樼綉璁捐绯荤粺
+   椋庢牸锛氬璐稿浗闄呭寲 / 澶у瓧鎺掔増 / 澧ㄧ豢鑹插搧鐗岃壊
    ===================================================== */
 
 :root{
-  --brand:#0F4C3A;          /* 墨绿，对应 logo */
+  --brand:#0F4C3A;          /* 澧ㄧ豢锛屽搴?logo */
   --brand-dark:#0A3527;
   --brand-light:#1A6B51;
-  --accent:#C9A227;         /* 询盘按钮强调色 */
+  --accent:#C9A227;         /* 璇㈢洏鎸夐挳寮鸿皟鑹?*/
   --ink:#122019;
   --muted:#5B6C64;
   --paper:#FFFFFF;
@@ -33,7 +33,7 @@ a{color:inherit;text-decoration:none}
 
 .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
 
-/* ---------- 大字排版 ---------- */
+/* ---------- 澶у瓧鎺掔増 ---------- */
 h1,h2,h3{font-family:var(--font-display);font-weight:800;line-height:1.12;margin:0 0 .5em;letter-spacing:-.02em}
 h1{font-size:clamp(2.4rem,5.2vw,4.2rem)}
 h2{font-size:clamp(1.6rem,3.2vw,2.4rem)}
@@ -44,7 +44,7 @@ h3{font-size:1.15rem}
   color:var(--brand);font-weight:700;margin-bottom:14px
 }
 
-/* ---------- 页头 ---------- */
+/* ---------- 椤靛ご ---------- */
 header.site{
   position:sticky;top:0;z-index:50;background:#fff;
   border-bottom:1px solid var(--line);
@@ -69,7 +69,7 @@ nav.main a.active,nav.main a:hover{border-color:var(--brand);color:var(--brand)}
 .lang button:hover,.lang a.langbtn:hover{color:var(--brand)}
 .lang a.langbtn{text-decoration:none}
 
-/* ---------- 按钮 ---------- */
+/* ---------- 鎸夐挳 ---------- */
 .btn{
   display:inline-flex;align-items:center;gap:8px;padding:14px 22px;border-radius:10px;
   font-weight:700;font-size:.95rem;cursor:pointer;border:1px solid transparent;
@@ -79,7 +79,7 @@ nav.main a.active,nav.main a:hover{border-color:var(--brand);color:var(--brand)}
 .btn-ghost{background:var(--brand);color:#fff}
 .btn-line{background:#fff;border-color:var(--line);color:var(--ink)}
 
-/* ---------- 首页 Hero ---------- */
+/* ---------- 棣栭〉 Hero ---------- */
 .hero{background:var(--paper-2);border-bottom:1px solid var(--line)}
 .hero .wrap{padding-top:64px;padding-bottom:64px;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
 .hero h1{margin-bottom:18px}
@@ -87,7 +87,7 @@ nav.main a.active,nav.main a:hover{border-color:var(--brand);color:var(--brand)}
 .trust{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;font-size:.85rem;color:var(--muted)}
 .trust span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px}
 
-/* 图片位：把真实产品照放到 assets/images/ 后替换 */
+/* 鍥剧墖浣嶏細鎶婄湡瀹炰骇鍝佺収鏀惧埌 assets/images/ 鍚庢浛鎹?*/
 .photo{
   position:relative;border-radius:var(--radius);overflow:hidden;
   background:linear-gradient(140deg,var(--brand),var(--brand-light));
@@ -96,7 +96,7 @@ nav.main a.active,nav.main a:hover{border-color:var(--brand);color:var(--brand)}
 .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .photo .note{padding:20px;text-align:center;font-size:.9rem;opacity:.85}
 
-/* ---------- 区块 ---------- */
+/* ---------- 鍖哄潡 ---------- */
 section.block{padding:64px 0}
 section.block.tight{padding:40px 0}
 .section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:28px}
@@ -125,21 +125,21 @@ section.block.tight{padding:40px 0}
 .stat b{font-family:var(--font-display);font-size:1.6rem;display:block}
 .stat span{font-size:.85rem;color:var(--muted)}
 
-/* ---------- 规格表 ---------- */
+/* ---------- 瑙勬牸琛?---------- */
 table.spec{width:100%;border-collapse:collapse;font-size:.92rem}
 table.spec th,table.spec td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top}
 table.spec th{background:var(--paper-2);font-weight:700}
 
-/* ---------- 案例 ---------- */
+/* ---------- 妗堜緥 ---------- */
 .case{display:grid;grid-template-columns:200px 1fr;gap:20px;align-items:center}
 .case .thumb{aspect-ratio:4/3;margin:0}
 
-/* ---------- 新闻 ---------- */
+/* ---------- 鏂伴椈 ---------- */
 article.post{border-bottom:1px solid var(--line);padding:22px 0}
 article.post time{font-size:.8rem;color:var(--muted);letter-spacing:.08em}
 article.post h3{margin:6px 0 8px;font-size:1.25rem}
 
-/* ---------- 表单 ---------- */
+/* ---------- 琛ㄥ崟 ---------- */
 form.inquiry{display:grid;gap:14px;max-width:640px}
 form.inquiry label{font-size:.85rem;font-weight:700;color:var(--muted);display:block;margin-bottom:6px}
 form.inquiry input,form.inquiry textarea,form.inquiry select{
@@ -149,7 +149,7 @@ form.inquiry input:focus,form.inquiry textarea:focus{outline:2px solid var(--bra
 
 .form-status{font-size:.9rem;font-weight:600;color:var(--brand);margin-top:10px}
 
-/* ---------- 页脚 ---------- */
+/* ---------- 椤佃剼 ---------- */
 footer.site{background:var(--brand-dark);color:#D7E3DD;padding:44px 0 28px;margin-top:40px}
 footer.site .cols{display:grid;grid-template-columns:1.5fr 1.1fr 1.1fr 1fr;gap:26px}
 footer.site h4{margin:0 0 12px;color:#fff;font-size:.95rem}
@@ -157,7 +157,7 @@ footer.site p{margin:0;line-height:1.6}
 footer.site a:hover{color:#fff}
 footer.site .fine{border-top:1px solid rgba(255,255,255,.15);margin-top:26px;padding-top:16px;font-size:.85rem;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
-/* ---------- 落地页导航 + 常驻询盘入口 ---------- */
+/* ---------- 钀藉湴椤靛鑸?+ 甯搁┗璇㈢洏鍏ュ彛 ---------- */
 .subnav{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;font-size:.9rem;font-weight:600}
 .subnav a{border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--paper-2)}
 .subnav a:hover{border-color:var(--brand);color:var(--brand)}
@@ -169,7 +169,7 @@ footer.site .fine{border-top:1px solid rgba(255,255,255,.15);margin-top:26px;pad
 }
 .wa-float:hover{filter:brightness(1.06)}
 
-/* ---------- 响应式 ---------- */
+/* ---------- 鍝嶅簲寮?---------- */
 @media (max-width:1000px){footer.site .cols{grid-template-columns:1fr 1fr}}
 @media (max-width:900px){
   .hero .wrap,.grid.cols-3,.grid.cols-4,.grid.cols-2,.stats,footer.site .cols{grid-template-columns:1fr}
@@ -181,7 +181,7 @@ footer.site .fine{border-top:1px solid rgba(255,255,255,.15);margin-top:26px;pad
 
 /* ---------- Photo slots: real images appear automatically; otherwise a designed placeholder ---------- */
 .slot{
-  position:relative;border-radius:10px;overflow:hidden;
+  position:relative;border-radius:10px;overflow:hidden;aspect-ratio:4/3;
   background:
     repeating-linear-gradient(45deg, rgba(255,255,255,.06) 0 12px, transparent 12px 24px),
     linear-gradient(140deg,var(--brand-dark),var(--brand-light));
@@ -215,3 +215,4 @@ footer.site .fine{border-top:1px solid rgba(255,255,255,.15);margin-top:26px;pad
 .process .step{border:1px solid var(--line);border-radius:10px;padding:16px;background:var(--paper-2)}
 .process .step b{font-family:var(--font-display);display:block;margin-bottom:6px}
 .process .step span{font-size:.88rem;color:var(--muted)}
+
